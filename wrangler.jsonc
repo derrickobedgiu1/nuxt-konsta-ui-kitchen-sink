@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nuxt-konsta-ui-kitchen-sink",
+  "keep_vars": true,
+  "compatibility_date": "2025-07-15",
+  "compatibility_flags": ["nodejs_compat", "no_nodejs_compat_v2"]
+}
