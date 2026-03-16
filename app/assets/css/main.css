@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+@import 'konsta/vue/theme.css';
+
+@theme {
+  --color-brand-primary: #007aff;
+  --color-brand-red: #b3261e;
+  --color-brand-green: #386a20;
+  --color-brand-yellow: #c49000;
+  --color-brand-purple: #6750a4;
+  --color-brand-blue: #007aff;
+  --color-brand-orange: #e65100;
+  --color-brand-teal: #006a6a;
+
+  --color-surface: #f8f6f6;
+  --color-surface-dark: #221610;
+}

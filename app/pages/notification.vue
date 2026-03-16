@@ -1,0 +1,164 @@
+<script setup lang="ts">
+import { ref, watch } from 'vue';
+import {
+	kPage,
+	kNavbar,
+	kNavbarBackLink,
+	kBlock,
+	kNotification,
+	kButton,
+	kDialog,
+	kDialogButton
+} from 'konsta/vue';
+import DemoIcon from '~/components/DemoIcon.vue';
+
+const router = useRouter();
+
+const opened = ref({
+	notificationFull: false,
+	notificationWithButton: false,
+	notificationCloseOnClick: false,
+	notificationCallbackOnClose: false
+});
+const alertOpened = ref(false);
+const openNotification = (setter: keyof typeof opened.value) => {
+	opened.value = {
+		notificationFull: false,
+		notificationWithButton: false,
+		notificationCloseOnClick: false,
+		notificationCallbackOnClose: false
+	};
+	opened.value[setter] = true;
+};
+
+const autoCloseNotificationFull = () => {
+	if (opened.value.notificationFull) {
+		setTimeout(() => {
+			opened.value.notificationFull = false;
+		}, 3000);
+	}
+};
+watch(() => opened.value.notificationFull, autoCloseNotificationFull);
+</script>
+
+<template>
+	<k-page>
+		<k-navbar title="Notification">
+			<template #left>
+				<k-navbar-back-link @click="() => router.back()" />
+			</template>
+		</k-navbar>
+
+		<k-notification
+			:opened="opened.notificationFull"
+			title="Konsta UI"
+			title-right-text="now"
+			subtitle="This is a subtitle"
+			text="This is a simple notification message"
+		>
+			<template #icon>
+				<demo-icon />
+			</template>
+		</k-notification>
+
+		<k-notification
+			:opened="opened.notificationWithButton"
+			title="Konsta UI"
+			subtitle="Notification with close button"
+			text="Click (x) button to close me"
+			@click="() => (opened.notificationWithButton = false)"
+		>
+			<template #icon>
+				<demo-icon />
+			</template>
+			<template #button />
+		</k-notification>
+
+		<k-notification
+			:opened="opened.notificationCloseOnClick"
+			title="Konsta UI"
+			title-right-text="now"
+			subtitle="Notification with close on click"
+			text="Click me to close"
+			@click="() => (opened.notificationCloseOnClick = false)"
+		>
+			<template #icon>
+				<demo-icon />
+			</template>
+		</k-notification>
+
+		<k-notification
+			:opened="opened.notificationCallbackOnClose"
+			title="Konsta UI"
+			title-right-text="now"
+			subtitle="Notification with close on click"
+			text="Click me to close"
+			@click="
+				() => {
+					opened.notificationCallbackOnClose = false;
+					alertOpened = true;
+				}
+			"
+		>
+			<template #icon>
+				<demo-icon />
+			</template>
+		</k-notification>
+		<k-dialog
+			:opened="alertOpened"
+			@backdropclick="() => (alertOpened = false)"
+		>
+			<template #title>
+				Konsta UI
+			</template>
+			Notification closed
+			<template #buttons>
+				<k-dialog-button @click="() => (alertOpened = false)">
+					Ok
+				</k-dialog-button>
+			</template>
+		</k-dialog>
+		<k-block
+			strong
+			inset
+			class="space-y-4"
+		>
+			<p>
+				Konsta UI comes with simple Notifications component that allows you to
+				show some useful messages to user and request basic actions.
+			</p>
+			<p>
+				<k-button
+					rounded
+					@click="() => openNotification('notificationFull')"
+				>
+					Full layout notification
+				</k-button>
+			</p>
+			<p>
+				<k-button
+					rounded
+					@click="() => openNotification('notificationWithButton')"
+				>
+					With Close Button
+				</k-button>
+			</p>
+			<p>
+				<k-button
+					rounded
+					@click="() => openNotification('notificationCloseOnClick')"
+				>
+					Click to Close
+				</k-button>
+			</p>
+			<p>
+				<k-button
+					rounded
+					@click="() => openNotification('notificationCallbackOnClose')"
+				>
+					Callback on Close
+				</k-button>
+			</p>
+		</k-block>
+	</k-page>
+</template>
