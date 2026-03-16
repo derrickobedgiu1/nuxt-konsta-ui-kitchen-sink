@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
 	modules: [
+		'@nuxthub/core',
 		'@nuxt/eslint'
 	],
 	ssr: false,
@@ -14,6 +15,9 @@ export default defineNuxtConfig({
 		transpile: ['konsta']
 	},
 	compatibilityDate: '2025-07-15',
+	nitro: {
+		preset: 'cloudflare-module'
+	},
 	vite: {
 		optimizeDeps: {
 			include: [
